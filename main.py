@@ -7,11 +7,13 @@ import sys
 
 
 def _solve_one(tokens, i, N, M):
-    it = map(int, tokens[i:i + 3 * M])
-    edges = [(w << 24) | (u << 12) | v for u, v, w in zip(it, it, it)]
-    i += 3 * M
     if N <= 1:
-        return "0", i
+        return "0", i + 3 * M
+    if M < N - 1:
+        return "-1", i + 3 * M
+    it = map(int, tokens[i:i + 3 * M])
+    edges = [(w << 24) | (u << 12) | v for u, v, w in zip(it, it, it) if u != v]
+    i += 3 * M
     edges.sort()
     parent = list(range(N))
     size = [1] * N
