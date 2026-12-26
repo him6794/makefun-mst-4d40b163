@@ -21,7 +21,7 @@ def _solve_one(tokens, i, N, M):
     taken = 0
     need = N - 1
     for key in edges:
-        w = key >> 24; u = (key >> 12) & 4095; v = key & 4095
+        u = (key >> 12) & 4095; v = key & 4095
         # Find roots with path halving.
         ru = u
         while parent[ru] != ru:
@@ -36,7 +36,7 @@ def _solve_one(tokens, i, N, M):
                 ru, rv = rv, ru
             parent[rv] = ru
             size[ru] += size[rv]
-            total += w
+            total += key >> 24
             taken += 1
             if taken == need:
                 break
